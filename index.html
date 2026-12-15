@@ -156,7 +156,9 @@ body.crossed .slot{opacity:1;transform:none;
   box-shadow:0 2px 8px rgba(0,0,0,.5)}
 .ribbon--paused{background:var(--rc-info)}
 .ribbon--soon{background:var(--rc-burnt-coral);color:var(--rc-text-vellum)}
-.ribbon--finale{background:linear-gradient(180deg,var(--rc-moonlit-apricot),var(--rc-warm-amber));color:#0b1118}
+.ribbon--retired{background:var(--rc-midnight-cardstock);color:var(--rc-pale-gold-text);
+  border:1px solid var(--rc-border-accent-strong);border-right:0}
+.slot[data-retired] .face--reveal img{filter:saturate(.8) brightness(.9)}
 .group-badge{position:absolute;left:11px;bottom:12px;z-index:4;
   height:clamp(36px,10%,48px);width:auto;pointer-events:none;
   filter:drop-shadow(0 2px 5px rgba(0,0,0,.6)) drop-shadow(0 0 9px rgba(0,0,0,.35));
@@ -259,9 +261,9 @@ const img  = f => IMG + f;
 
 const INSPIRED = {src:'flame_dragon_emblem.webp', label:'Part of the Inspired R&R group'};
 const CAMPAIGNS = [
-  { name:'Sky Is The Limit', arcana:'XVIII · The Moon', status:'active', badge:INSPIRED,
+  { name:'Sky Is The Limit', arcana:'XVIII · The Moon', status:'active', flag:'retired', badge:INSPIRED,
     face:'Sky_tarot_face.webp', href:'./sky-is-the-limit/' },
-  { name:'Pacts & Power', arcana:'XVI · The Tower', status:'active', flag:'finale', badge:INSPIRED,
+  { name:'Pacts & Power', arcana:'XVI · The Tower', status:'active', flag:'retired', badge:INSPIRED,
     face:'pacts_tarot_face.webp', href:'./pacts-and-power/' },
   { name:'Where the Flowers Forget', arcana:'X · The Wheel of Fortune', status:'active', badge:INSPIRED,
     face:'wtff_tarot_face.webp', href:'./where-the-flowers-forget/' },
@@ -269,6 +271,9 @@ const CAMPAIGNS = [
     badge:{src:'dungeon_archway_logo.webp', label:'Part of a campaign group'},
     face:'ashfall_britannia_tarot_face.webp', href:'./ashfall-britannia/' }
 ];
+/* A retired campaign is over but its archive stays open, so the card keeps
+   status:'active' (still flips, still navigates) and carries flag:'retired'. */
+const RETIRED_LABEL = 'Laid to Rest';
 const STATUS_LABEL = {active:'Active', paused:'Paused', 'coming-soon':'Coming soon'};
 const canHover = matchMedia('(hover:hover) and (pointer:fine)').matches;
 
@@ -283,13 +288,14 @@ function go(c,el){
 CAMPAIGNS.forEach((c,i)=>{
   const live=c.status!=='coming-soon';
   const slot=document.createElement('div');
-  slot.className='slot'; slot.dataset.state=c.status; slot.style.setProperty('--i',i);
-  const ribbon=c.flag==='finale'?`<div class="ribbon ribbon--finale">Finale</div>`:(c.status==='active'?'':`<div class="ribbon ribbon--${c.status==='paused'?'paused':'soon'}">${STATUS_LABEL[c.status]}</div>`);
+  const retired=c.flag==='retired';
+  slot.className='slot'; slot.dataset.state=c.status; if(retired) slot.dataset.retired=''; slot.style.setProperty('--i',i);
+  const ribbon=retired?`<div class="ribbon ribbon--retired">${RETIRED_LABEL}</div>`:(c.status==='active'?'':`<div class="ribbon ribbon--${c.status==='paused'?'paused':'soon'}">${STATUS_LABEL[c.status]}</div>`);
   const revealFace=live?`<div class="face face--reveal"><img src="${img(c.face)}" alt="${c.name} tarot card" loading="lazy"></div>`:'';
   const badge=c.badge?`<img class="group-badge" src="${img(c.badge.src)}" alt="" role="img" aria-label="${c.badge.label}" title="${c.badge.label}" loading="lazy">`:'';
   const soon=c.status==='coming-soon'?`<div class="soon-plaque">Coming&nbsp;Soon<small>Art in progress</small></div>`:'';
   slot.innerHTML=`
-    <div class="card" tabindex="${live?0:-1}" role="${live?'button':'img'}" aria-label="${live?('Enter '+c.name):(c.name+' \u2014 coming soon')}">
+    <div class="card" tabindex="${live?0:-1}" role="${live?'button':'img'}" aria-label="${live?('Enter '+c.name+(retired?', retired campaign':'')):(c.name+' \u2014 coming soon')}">
       ${ribbon}
       ${badge}
       <div class="card__inner">
@@ -300,7 +306,7 @@ CAMPAIGNS.forEach((c,i)=>{
         ${revealFace}
       </div>
     </div>
-    <div class="cap"><div class="nm">${c.name}</div><div class="meta">${c.flag==='finale'?'Finale \u00B7 '+c.arcana:(c.status==='paused'?'Paused \u00B7 '+c.arcana:c.arcana)}</div></div>`;
+    <div class="cap"><div class="nm">${c.name}</div><div class="meta">${retired?RETIRED_LABEL+' \u00B7 '+c.arcana:(c.status==='paused'?'Paused \u00B7 '+c.arcana:c.arcana)}</div></div>`;
   const card=slot.querySelector('.card');
   if(live){
     card.addEventListener('click',()=>{

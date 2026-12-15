@@ -56,6 +56,14 @@
 ## Log
 <!-- newest first · one entry per logical task/session · timestamp · source · changed · commit · next -->
 
+### 2026-12-14 21:55 ET · Claude (homepage cards mark SKITL and Pacts & Power as retired)
+- **What changed:** `index.html` only. Sky Is The Limit and Pacts & Power carry `flag:'retired'` in `CAMPAIGNS`. Each shows a "Laid to Rest" ribbon (dark ground, gold hairline, new `.ribbon--retired`), the caption reads `Laid to Rest · <arcana>`, the card's aria-label ends ", retired campaign", and the revealed face is slightly desaturated via `.slot[data-retired]`. The label lives in one constant, `RETIRED_LABEL`.
+- **Why a flag and not a status:** hover, flip and navigation CSS all key off `data-state="active"`. Retired cards keep `status:'active'` so the archives stay one click away.
+- **Removed:** the `finale` flag and `.ribbon--finale`. Pacts & Power was its only user and "retired" supersedes it on the homepage. The Finale badges inside `pacts-and-power/archive.html` and `session.html` are untouched.
+- **Verified:** local Chrome at 1400px and 390px. Both ribbons render, WtFF and Ashfall are unchanged, no page errors. Not yet verified on the live domain.
+- **Branch:** `lithotripsy/retired-campaign-cards`, backup tag `lithotripsy-backup-20261214-2150`. Not merged to `main`.
+- **Next:** Taylor approves the phrase, then merge to `main` and check rectrixcaedere.com.
+
 ### 2026-10-27 02:15 ET · Claude Code (SKITL character pages rebuilt as a dashboard)
 - **Changed:** `sky-is-the-limit/character.html` now parses each published PC sheet into widgets: a per-session roll chart in the hero, six jump counters, a sticky session-era filter that applies to every tab, one-line expandable entries, a session timeline with a heat strip, relationship cards (party first), inventory grouped by status, and a searchable, tag-filtered quote board. Vault flag emoji (⭐ 🛑 ⚠️ ✅ 🏆 🔴) render as text labels, so no emoji reach the public page. Taylor's follow-ups: equal-height Appearance/Backstory panels, 88px centered ability boxes, unboxed profile facts.
 - **Fixed while building:** `### SNN Key Events` blocks sit under `## Key Quotes` in five sheets, so their bullets were rendering as quotes on the live site. `parseEvents` now routes them to Story and `stripEventBlocks` keeps them off the quote board.
