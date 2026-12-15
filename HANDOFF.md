@@ -61,8 +61,8 @@
 - **Why a flag and not a status:** hover, flip and navigation CSS all key off `data-state="active"`. Retired cards keep `status:'active'` so the archives stay one click away.
 - **Removed:** the `finale` flag and `.ribbon--finale`. Pacts & Power was its only user and "retired" supersedes it on the homepage. The Finale badges inside `pacts-and-power/archive.html` and `session.html` are untouched.
 - **Verified:** local Chrome at 1400px and 390px. Both ribbons render, WtFF and Ashfall are unchanged, no page errors. Not yet verified on the live domain.
-- **Branch:** `lithotripsy/retired-campaign-cards`, backup tag `lithotripsy-backup-20261214-2150`. Not merged to `main`.
-- **Next:** Taylor approves the phrase, then merge to `main` and check rectrixcaedere.com.
+- **Branch:** `lithotripsy/retired-campaign-cards`, fast-forwarded into `main` on Taylor's approval (2026-12-14 21:46 ET).
+- **Next:** nothing queued. To change the wording, edit `RETIRED_LABEL` in `index.html`.
 
 ### 2026-10-27 02:15 ET · Claude Code (SKITL character pages rebuilt as a dashboard)
 - **Changed:** `sky-is-the-limit/character.html` now parses each published PC sheet into widgets: a per-session roll chart in the hero, six jump counters, a sticky session-era filter that applies to every tab, one-line expandable entries, a session timeline with a heat strip, relationship cards (party first), inventory grouped by status, and a searchable, tag-filtered quote board. Vault flag emoji (⭐ 🛑 ⚠️ ✅ 🏆 🔴) render as text labels, so no emoji reach the public page. Taylor's follow-ups: equal-height Appearance/Backstory panels, 88px centered ability boxes, unboxed profile facts.
