@@ -8,7 +8,7 @@ Work log for `lithotripsy/*` branches. One entry per unit of work, newest first.
 - **Branch:** `lithotripsy/retire-ashfall-card` (pushed)
 - **Backup tag:** `lithotripsy-backup-20261217-1500`
 - **Changed:** `index.html`: `flag:'retired'` on Ashfall Britannia. Details in `HANDOFF.md`.
-- **Queued for Taylor:** Approve the merge to `main`. Decide whether the roll-sync extension and the Ashfall landing and archive pages should also say the campaign is over.
+- **Queued for Taylor:** Taylor approved the merge (fast-forward to `main`). Still open: decide whether the roll-sync extension and the Ashfall landing and archive pages should also say the campaign is over.
 
 ## 2026-12-14
 - **Setting:** med

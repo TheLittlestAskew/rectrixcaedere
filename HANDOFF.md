@@ -25,7 +25,7 @@
 
 ## Next Steps
 
-- [ ] 🟡 **NEW 2026-12-17: merge `lithotripsy/retire-ashfall-card` once Taylor approves.** One-line change marking the Ashfall Britannia homepage card retired ("Laid to Rest"), matching SKITL and Pacts & Power. Pushed, **not merged, not live.**
+- [ ] 🔵 **NEW 2026-12-17: Ashfall Britannia is retired on the homepage only.** `extension/panel.js` still lists it as `status: 'active'` for roll sync, and `ashfall-britannia/index.html` and `archive.html` say nothing about the campaign being over. Taylor has not decided whether those should change.
 
 - [ ] 🟡 **NEW 2026-10-27: merge `redesign/character-dashboard` once Taylor approves.** The SKITL character pages (`sky-is-the-limit/character.html`) are rebuilt as a dashboard. Pushed, **not merged, not live.** Open a PR from the branch and merge it in GitHub; Pages deploys `main`. ⚠️ The file is now ~100KB, so deploy through git, never the MCP `create_or_update_file` (truncates around 15KB).
 
@@ -62,8 +62,8 @@
 - **What changed:** `index.html` only, one line. Ashfall Britannia now carries `flag:'retired'` in `CAMPAIGNS`, the same flag Sky Is The Limit and Pacts & Power got on 2026-12-14. It picks up the existing "Laid to Rest" ribbon, the `Laid to Rest · XIII · Death` caption, the ", retired campaign" aria-label suffix and the desaturated revealed face. No new CSS or logic.
 - **Why:** the group has abandoned the campaign. The card keeps `status:'active'` so it still flips and links to the archive.
 - **Verified:** the diff is the single line, and the inline script still parses (`node --check` on the extracted script). **Not** verified in a browser and not on the live domain.
-- **Branch:** `lithotripsy/retire-ashfall-card`, pushed, **not merged, not live**. Backup tag `lithotripsy-backup-20261217-1500`.
-- **Next:** Taylor approves, then fast-forward into `main`. Where the Flowers Forget is now the only card without the ribbon. Not touched and possibly wanted: `extension/panel.js` still lists Ashfall as `status: 'active'` for roll sync, and `ashfall-britannia/index.html` and `archive.html` say nothing about the campaign being over.
+- **Branch:** `lithotripsy/retire-ashfall-card`, fast-forwarded into `main` on Taylor's approval (2026-12-17 15:13 ET). Backup tag `lithotripsy-backup-20261217-1500`.
+- **Next:** nothing queued for the card. Where the Flowers Forget is now the only card without the ribbon. Not touched and possibly wanted: `extension/panel.js` still lists Ashfall as `status: 'active'` for roll sync, and `ashfall-britannia/index.html` and `archive.html` say nothing about the campaign being over.
 
 ### 2026-12-14 21:55 ET · Claude (homepage cards mark SKITL and Pacts & Power as retired)
 - **What changed:** `index.html` only. Sky Is The Limit and Pacts & Power carry `flag:'retired'` in `CAMPAIGNS`. Each shows a "Laid to Rest" ribbon (dark ground, gold hairline, new `.ribbon--retired`), the caption reads `Laid to Rest · <arcana>`, the card's aria-label ends ", retired campaign", and the revealed face is slightly desaturated via `.slot[data-retired]`. The label lives in one constant, `RETIRED_LABEL`.
