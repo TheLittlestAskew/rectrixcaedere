@@ -2,6 +2,14 @@
 
 Work log for `lithotripsy/*` branches. One entry per unit of work, newest first.
 
+## 2026-12-17
+- **Setting:** med, nausea
+- **Task:** Mark the Ashfall Britannia homepage card as retired, matching Sky Is The Limit and Pacts & Power.
+- **Branch:** `lithotripsy/retire-ashfall-card` (pushed)
+- **Backup tag:** `lithotripsy-backup-20261217-1500`
+- **Changed:** `index.html`: `flag:'retired'` on Ashfall Britannia. Details in `HANDOFF.md`.
+- **Queued for Taylor:** Approve the merge to `main`. Decide whether the roll-sync extension and the Ashfall landing and archive pages should also say the campaign is over.
+
 ## 2026-12-14
 - **Setting:** med
 - **Task:** Mark the Sky Is The Limit and Pacts & Power homepage cards as retired.
